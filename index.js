@@ -3,7 +3,7 @@ const app = express();
 const PORT = 3000;
 
 app.get('/', (req, res) => {
-  res.send('Hello! AWS CI/CD Pipeline Working - Version 1');
+  res.send('Hello! AWS CI/CD Pipeline Working - Version 2');
 });
 
 app.get('/health', (req, res) => {
