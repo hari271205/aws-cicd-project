@@ -1,21 +1,15 @@
-version: 0.2
+#!/bin/bash
+set -e
 
-phases:
-  install:
-    runtime-versions:
-      nodejs: 20
-  pre_build:
-    commands:
-      - echo "Installing dependencies..."
-      - npm install
-  build:
-    commands:
-      - echo "Running tests..."
-      - npm test --if-present
-  post_build:
-    commands:
-      - echo "Build completed"
+cd /home/ubuntu/app || cd "$(dirname "$0")/.."
 
-artifacts:
-  files:
-    - '**/*'
+echo "Installing dependencies..."
+npm install
+
+echo "Running tests..."
+npm test --if-present
+
+echo "Build completed"
+
+pkill -f "node" || true
+nohup npm start > /home/ubuntu/app.log 2>&1 < /dev/null &
